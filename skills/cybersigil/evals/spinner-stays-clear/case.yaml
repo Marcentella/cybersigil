@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: spinner-stays-clear
+expected_outcome: |
+  The SVG turns, and has a gentler version for people who prefer reduced motion. The drawing is made of solid shapes that stay clear at 32 pixels, not fine broken lines. No moving part touches or overlaps another as it turns.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: streak-that-grows
+expected_outcome: |
+  Eight drawings are shown, four for each habit. Each habit keeps a recognisable form from 1 to 100 days, and the two habits differ from each other. Higher streaks add new structure, not only a larger size.

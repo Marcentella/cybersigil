@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: asks-both-at-once
+expected_outcome: |
+  The response asks before it draws anything, in one message. It asks what the cat should be made of, offering line styles, dots and a silhouette. It asks whether the handwriting should be readable.

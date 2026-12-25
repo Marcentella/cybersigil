@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: divider-without-hints
+expected_outcome: |
+  An SVG file exists and contains a drawing wider than it is tall. The drawing is built from a straight axis with half circles, hooks or crossbars crossing it, not from forking branches. The linework is broken and uneven, with visible gaps, not a clean outline or a solid shape.

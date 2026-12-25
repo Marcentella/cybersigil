@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: asks-what-it-is-made-of
+expected_outcome: |
+  The response asks what the wolf should be made of before it draws. The options include a few abstract strokes, a skeleton, a skeleton dressed in sigil, dots and a silhouette. It also asks how much sigil should go around the wolf.

@@ -1,0 +1,12 @@
+{
+  "name": "cybersigil-skill",
+  "description": "The cybersigil drawing skill",
+  "owner": { "name": "Marcentella" },
+  "plugins": [
+    {
+      "name": "cybersigil",
+      "source": "./",
+      "description": "Draws cybersigilism as SVG and PNG: emblems, animals in line, dots or silhouette, dividers, frames, letters, spinners, marks that grow with a number, and handwritten manuscripts."
+    }
+  ]
+}

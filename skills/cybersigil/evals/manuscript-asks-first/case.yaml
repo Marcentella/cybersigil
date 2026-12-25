@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: manuscript-asks-first
+expected_outcome: |
+  The response asks whether the handwriting should be readable before it draws the card. The question names three choices: the person's own words, placeholder text and unreadable scribble.

@@ -1,0 +1,9 @@
+{
+  "name": "cybersigil",
+  "version": "2.0.0",
+  "description": "Draws cybersigilism as SVG and PNG: emblems, animals in line, dots or silhouette, dividers, frames, letters, spinners, marks that grow with a number, and handwritten manuscripts.",
+  "author": { "name": "Marcentella", "url": "https://github.com/Marcentella" },
+  "repository": "https://github.com/Marcentella/cybersigil",
+  "license": "MIT",
+  "keywords": ["cybersigilism", "svg", "generative-art", "design", "tattoo"]
+}
