@@ -19,6 +19,11 @@ The form. `melt` is how far crossing strokes web together: 2 small, 2.7 normal, 
 - `bow(a, b, bend, width)` is part of a circle between two exact points, for outlines that must meet. `bend` 0.1 is gentle and 0.5 is a half circle. The sign picks the side. `wobble=0.012` is how unsteady it is, and `ends=0` gives it needle points instead of blunt ends.
 - `blade(a, b, belly, width=5, lean=0)` is a thorn-shaped leaf made of two bows that don't match, for feathers, petals, horns and claws. `belly` 0.12 is a feather and 0.3 is a leaf.
 
+**Objects.** In `scripts/melted.py`:
+
+- `arch(s, x, y, radius, side, width=14, drops=0)` stands a hooked half circle on a bone (side -1) or hangs it under one (side 1). `drops` lets needles go from it.
+- `drive(s, x, y, up, down, tilt=0, bar=True)` drives a needle through the object, with a crossbar if it is long and two hooks where it leaves. Use `bar=False` on most of them, so the crosses don't match.
+
 **Small shapes**
 
 - `hook(x, y, angle, size, width=7, side=1, turn=4.4)` is one curl. Size 10 to 45 is ornament, 80 is a feature. `turn` 3 is open, 5.5 is tight.

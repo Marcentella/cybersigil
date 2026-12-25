@@ -1,10 +1,16 @@
 # Changelog
 
+## 2.4.0
+
+- Objects melt into their sigil. The subject is built from the same needles, half circles and hooks, as one body, instead of being drawn first and decorated after.
+- A fixed order, from the heaviest bones to the thinnest hanging needles, and what to leave bare.
+- `melted.py`: a shotgun and a coffee pot, with `arch` and `drive`.
+- Removed the advice about jewellery from 2.3.0. Detailed ornaments pulled attention from the subject.
+
 ## 2.3.0
 
 - When to curve. The method starts from a cross and asks what the thing is: built things are straight and get their curves at the joints, living things bend, and the contrast is the balance.
 - Balance, joints, flow: straight against curved, curves that ease one line into another where they meet, and one S that goes through a crossing.
-- Ornament as jewellery: pendants, garlands, detailed crosses and hanging flowers, chosen for the subject.
 - What flow means: curves go along with the body and never cut square across it.
 - `sway` for S lines, `bar` for straight members, `flare` for a half circle that peels off a line, `ghost` for low-pressure lines and `star` for a drooping star.
 - `built.py`: a table, a window and a city lamp, built from a cross.

@@ -36,9 +36,13 @@ Describe it in plain words, or attach a photo or a sketch.
 
 **Using a photo of your pet?** Choose dots. They are taken from the photo, so the face, the markings and the silly expression are the real ones.
 
-## Things that are built
+## Objects
 
-"a table", "a window with a table underneath", "a city lamp post". They start as a cross and stay straight. The curves live where the lines meet.
+"a shotgun, go crazy" or "a steaming moka pot". The object isn't drawn and then decorated. It is built from the same needles, half circles and hooks, so it melts into the sigil.
+
+![An old double-barrelled shotgun and a steaming moka pot, both made of needles, half circles and hooks, on black](images/objects.png)
+
+Or keep it calm: "a table", "a window with a table underneath", "a city lamp post". They start as a cross and stay straight, with curves where the lines meet.
 
 ![A table, a tall window over a table and a two-armed city lamp, in straight broken lines, with curves at the joints](images/built.png)
 
@@ -144,6 +148,7 @@ cd skills/cybersigil
 pip install -r requirements.txt
 python scripts/examples.py out      # emblem, divider, frame, letter, chart
 python scripts/levels.py out        # cross, lily and crow at every level
+python scripts/melted.py out        # shotgun and coffee pot
 python scripts/built.py out         # table, window and city lamp
 python scripts/skeleton.py out      # the cat's bones
 python scripts/dotwork.py out       # dots and silhouette

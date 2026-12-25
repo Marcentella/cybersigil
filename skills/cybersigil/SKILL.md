@@ -4,7 +4,7 @@ description: Draw cybersigilism, the thin, thorned, broken-line ornament seen in
 license: MIT
 compatibility: Requires Python 3.9+ with numpy, opencv-python-headless and contourpy.
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
 # Cybersigil
@@ -28,7 +28,7 @@ Go through this list before opening a script. Ask every question that applies in
 
 **How much sigil around it?** Light, medium or heavy.
 
-**How recognisable should it be?** Sign, bones, dressed, or literal (its true shape, still in broken line).
+**How recognisable should it be?** Sign, bones, dressed (the thing and its sigil melted into one body), or literal (its true shape, still in broken line).
 
 **Should people be able to read the handwriting?** Scribble (texture only), their own words, or lorem ipsum as a placeholder.
 
@@ -46,6 +46,22 @@ Don't hold the drawing up over anything else. Pick sensibly and say what you pic
 
 Without a method, this style comes out as tree branches: curves that fork into smaller curves. Cybersigilism isn't grown, it's constructed. Straight needles, imperfect half circles and long S lines cross each other, small hooks collect on them, and the whole thing is then drawn with a pen that keeps lifting. Work in that order, because each step hides the one before it.
 
+**The subject is the skeleton, not the canvas.** Build it out of the same needles, half circles and hooks as any sigil, on the same `Sigil`, so everything melts together. Never finish an object and then add ornament. If you could peel the ornament off and still have the object, start again. The odd little cells and webs where lines meet are the point, and they only appear when it is all one body.
+
+There is an order, and each step is thinner than the one before:
+
+| | What | Width | How much |
+|---|---|---|---|
+| 1 | The bones of the subject, running past their own corners | 13 to 17 | As few as still say what it is |
+| 2 | Half circles threaded through the bones, over and then under | 11 to 14 | Three to five |
+| 3 | Needles driven right through, up or down, some with a crossbar | 9 to 12 | Five to eight, no two the same length |
+| 4 | Hooks, on the outer sides | 6 to 8 | Uneven, thicker near joints |
+| 5 | What hangs: needles let go downwards | 5 | Only under a half circle |
+
+**Steps 2 and 3 go through the main body, not only what it stands on.** The easy mistake is to melt the table and leave the machine on it as a clean outline. At least two half circles and three needles pass through the part that gives the thing its name. An arch resting on the top edge doesn't count: it has to cross the lines and come out on the other side. A round part, like a wheel, is one of the half circles, so a bone or a needle runs through it into the rest. Give a crossbar to two or three needles at most, or they turn into a row of matching crosses.
+
+Then stop. Keep one long stretch of bone bare and one opening empty, because that is what keeps the subject readable. Empty means nothing hangs in it either. Detailed crosses, beads, medallions and leaves pull the eye away from the subject, so leave them out unless the person asks. `scripts/melted.py` does this for a shotgun and a coffee pot. Use a high melt (`melt=3.0`). Pale ink on black suits it.
+
 1. **Skeleton.** Start with a cross: two lines. Then ask what the thing is, because that decides where the curves are.
    - **Built** (a table, a window, a lamp post, a machine): straight, with `bar`. Draw its structure, not its surface. The body curves only where the real one does, such as an arch or a bracket. Then look at its **joints**, because that is where the curves live (see below). "More industrial" or "more modern" means straighter, not more parts.
    - **Alive** (a cat, a snake, a person, a plant): curved. Bodies are never straight, cats least of all. Use long S lines (`sway`), and let them go **along with the body**: start wide at one end, lean in, run beside it, slip across at a shallow angle, peel away at the other end. A curve that cuts square across the subject stops the eye.
@@ -60,7 +76,6 @@ Without a method, this style comes out as tree branches: curves that fork into s
 
    All straight looks like a blueprint, all curved looks like ironwork or vines. Lines cross, they don't branch.
 2. **Small shapes.** Hooks, diamonds, crossbars and hanging needles sit on the skeleton, uneven in size and spacing. Hanging stars are a prop: one or two, not a curtain.
-   **Then decorate it like jewellery.** Pendants on beaded chains, a garland between two points, detailed crosses with waisted arms and trefoil ends, scrolls at the joints, flowers that hang like ornaments. Keep these finer and crisper than the main line, hang them from the structure or the S, and vary the kind, size and height. Choose them for the subject: the flowers, stones and symbols come from what the person asked for, never the same set every time. When a real flower is named, keep what makes it that one, such as an angel's trumpet's long tube and curled-back tips.
 3. **Linework.** Only the outline is drawn, in broken strokes: uneven pressure, gaps, dots that carry on after the line stops, flecks inside thick parts, and construction lines fading past the ends.
 
 `scripts/cybersigil.py` does step 3 for you and gives you the pieces for 1 and 2. Your job is the composition.
@@ -122,6 +137,9 @@ Always open the PNG and look at it, at the size it will be used. The numbers can
 | Tree branches or vines | Long `curve` strokes, or curves leaving curves. A line that forks is the problem, not a line that curves. Swap the forks for `line`, `arc` and `sway` strokes that cross |
 | A furry caterpillar | Hooks too even or too dense. Raise `every`, widen the `size` range |
 | Barbed wire | Only an axis with hooks. Add half circles and a crossbar |
+| Ornament sitting on top of an object | You drew the object first. Rebuild it from sigil parts on one `Sigil`, in the order above |
+| The base is melted but the object on it is an outline | Move two half circles and a few needles up, so they cut through the object's own lines |
+| Brickwork, or a subject lost in the web | Too many crossings. Take out half of the needles and clear one long stretch and one opening |
 | Stiff, like a blueprint | Only straight lines and crossings. On something built, ease a few joints with a curve, and send one S through a crossing. On something alive, turn one or two lines into an S with `sway`, with unequal halves, and never across a face |
 | An illustration of furniture | You are explaining the object. Go back to the cross and its few straight members, and decorate those: a low-pressure line beside them, a crossbar, one drooping star |
 | A coat rack, or curves scattered about | They sit on tips or in the middle of a member. Move them into the joints, let one S lead, and grow the small ones off the large |
@@ -130,8 +148,8 @@ Always open the PNG and look at it, at the size it will be used. The numbers can
 | Grey mush when small | Under about 48 pixels, use `solid()` instead of `ink()`. From 48 to 100, fewer shapes, `melt=2`, `gaps=0.5`, `weight` 1.2 or more |
 | A blob where strokes meet | Too many strokes through one point. Move them apart or lower `melt` |
 | Thorns or needles sliced flat at the edge | A tip runs about 20% past its length, more with `overshoot`. `svg()` and `png()` warn about this, and `ink.cut_off()` names the sides. Fix it with a bigger sheet or shorter lines, never by ignoring it. If you paste a drawing into a larger page, check the drawing itself, not just the page |
-| A realistic illustration with thorns added on | It started from the surface, or was dressed in texture instead of sigil. Go back to the bones and dress them with `blade`, `hook`, `dress` and `drops` |
-| Stiff, like a diagram | Straight, even or matching strokes. Bend them, double them, and vary every length |
+| A realistic illustration with thorns added on | It started from the surface, or was dressed in texture instead of sigil. Go back to the bones. For an object, follow the order in the method. For a plant or animal, build it from `blade`, `hook` and `dress` |
+| Stiff, like a diagram | Even or matching strokes. Vary every length. On something alive, also bend them |
 | An anatomy sketch, or bones floating on the page | No construction. Run half circles and long curves through the joints before drawing the bones |
 | The face doesn't match the photo | It was improvised. For a real pet, use dots from the photo |
 | Shadows drawn as fur | See "Fur or shadow?" in references/animals.md |
@@ -156,7 +174,7 @@ Always open the PNG and look at it, at the size it will be used. The numbers can
 
 ## Plants, objects and other real things
 
-`scripts/levels.py` draws a cross and a lily from sign to literal, and a crow at every level. `scripts/built.py` builds a table, a window and a city lamp from a cross. Read the nearest before starting something new.
+`scripts/levels.py` draws a cross and a lily from sign to literal, and a crow at every level. `scripts/melted.py` melts a shotgun and a coffee pot into their sigils, and is the best model for any object. `scripts/built.py` builds a table, a window and a city lamp from a cross. They are the calmer version. Read the nearest before starting something new.
 
 **Every level grows from the same few lines, so find those first.** A cross is two lines, and the rest is a hand looking for the cross around them. Ask what holds the thing up and which way it leans, not what its surface looks like.
 
@@ -164,12 +182,12 @@ Always open the PNG and look at it, at the size it will be used. The numbers can
 |---|---|
 | **Sign** | 6 to 12 strokes, each doing two jobs. Leave parts out. One or two faint `suggest` strokes are enough |
 | **Bones** | What holds it up, in needles and bows that cross and overshoot where they meet. Half circles run through the joints |
-| **Dressed** | The same lines, richer in the style's own shapes and nothing else. A petal ends in a hook, a stem grows thorns, an arch hangs needles |
+| **Dressed** | **An object:** one body with its sigil, built in the order of the method, like `scripts/melted.py`. **A plant or emblem:** the same lines, richer in the style's own shapes and nothing else. A petal ends in a hook, a stem grows thorns |
 | **Literal** | The true shape in open, flowing line, still held by a sigil |
 
 **More dressed never means more realistic.** A cross at the third level is still two lines, now with a ring, hooks and drops. The moment something gets shading, a shiny highlight or a coat of texture, it stops being a sigil and becomes an illustration with thorns on it.
 
-**Nothing is straight, even or matching.** Bend long strokes (`bow` with a bend of 0.03 to 0.08 and `ends=0`), draw an important line twice so the two disagree, and give each petal or finger its own length and curl. A flower with six equal petals looks like an icon, so turn it to the side and let it droop. Keep mirror symmetry for emblems and insects.
+**Nothing is even or matching.** Built things stay straight, so vary their lengths and let them overshoot. On anything that grows, bend long strokes (`bow` with a bend of 0.03 to 0.08 and `ends=0`), draw an important line twice so the two disagree, and give each petal or finger its own length and curl. A flower with six equal petals looks like an icon, so turn it to the side and let it droop. Keep mirror symmetry for emblems and insects.
 
 **Literal** is the true shape with the same pen. Study `lily("literal")`:
 
