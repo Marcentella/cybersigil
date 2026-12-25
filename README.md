@@ -34,6 +34,16 @@ Describe it in plain words, or attach a photo or a sketch.
 
 **Using a photo of your pet?** Choose dots. They are taken from the photo, so the face, the markings and the silly expression are the real ones.
 
+## Realistic animals
+
+"make a tarot card called The Pack" and a photo. It works on black or pale paper, whichever suits where it's going.
+
+![Two wolfdogs, one snapping at the other under a thorned moon, on a black tarot card and again on pale paper](images/pack.png)
+
+Realism needs a photo, and the sharper the better. The skill measures its light first and corrects only what needs it. If you plan to publish the drawing, use a photo you took or one whose licence allows it.
+
+<sub>After a photo by [Honza Reznik](https://unsplash.com/photos/a-dog-biting-another-dogs-nose-s-1s5LNNSFk) on Unsplash.</sub>
+
 ## Choose how much
 
 Light, medium or heavy. The cat stays the same and the sigil grows around it.
@@ -116,7 +126,7 @@ One small SVG that moves by itself. Under 48 pixels it switches to a solid shape
 - If a drawing is dull, ask for a few versions. Small changes make a big difference.
 - Single letters work. Whole words are hard to read in this style.
 - For a tattoo, treat the drawing as a starting point and let your tattooer redraw it for your skin.
-- Cats have their own skeleton. For other animals, dots and silhouettes are the safest choice.
+- Cats have their own skeleton. For other animals, dots from a photo and silhouettes are the safest choice.
 
 <details>
 <summary><b>Use the kit without Claude</b></summary>
@@ -141,4 +151,4 @@ Every call is listed in [kit.md](skills/cybersigil/references/kit.md).
 
 ## License
 
-[MIT](LICENSE). Every drawing on this page was made with this skill.
+[MIT](LICENSE). Every drawing on this page was made with this skill. The Pack is based on a photo by Honza Reznik, used under the [Unsplash License](https://unsplash.com/license).

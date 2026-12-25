@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.2.0
+
+- Realistic animals from a photo, with `portrait`: the whole coat in dots, on black or pale paper.
+- It measures each photo first (side light, contrast, how crisp the fur is) and corrects only what needs it. Tested on six very different photos.
+- `fangs` draws teeth and claws: solid on black, a few loose dots on pale paper.
+- A firm rule: nothing dotted gets an outline, not even teeth or eyes.
+- A realistic animal is no longer drawn from memory. The skill asks for a photo that may be used, and offers a stylised version meanwhile.
+- The Pack, a new example in the README.
+
 ## 2.1.0
 
 - Dots tell fur from shadow better: creases between legs, under the chin and behind arms fade by themselves.

@@ -6,6 +6,7 @@ Five styles. Three are the sigil's own line, and two are a second art style with
 - [Sign](#sign)
 - [Bones and dressed](#bones-and-dressed)
 - [Dots](#dots)
+- [A true likeness in dots](#a-true-likeness-in-dots)
 - [Silhouette](#silhouette)
 - [The sigil around it](#the-sigil-around-it)
 - [Other animals](#other-animals)
@@ -89,7 +90,7 @@ When you can't tell, leave it out. A missing shadow is never missed, and an extr
 
 | What you see | What to change |
 |---|---|
-| A line around the whole animal | Lower `edge`. The edge should be a few crumbs, with gaps |
+| A line around the animal, or around any part of it | Take the line out. For the whole animal, lower `edge`. The edge should be a few crumbs, with gaps |
 | Shadows drawn as if they were fur | Add them to `shade`, and set `coat` to 0 for a pale animal |
 | A real marking has gone | It was taken for a crease. Outline it in `patches` |
 | It is fainter than the frame | Raise `warm`, `fur` or `coat`, and draw the frame with a lower `weight` |
@@ -99,6 +100,33 @@ When you can't tell, leave it out. A missing shadow is never missed, and an extr
 Only the eyes, nostrils and inside of the mouth come close to black. Fill the eyes in completely: a shine makes them realistic and unsettling. Whiskers are single rows of dots, from `whisker`.
 
 Without a photo, build a tone from a simple outline and a few stripes, as `cat("dots")` does.
+
+## A true likeness in dots
+
+**Nothing dotted ever gets an outline.** Not the animal, not an eye, a nose, a tooth or a claw, on black or on pale paper, not even a thin one. A line around one part makes it stand out like an object you can select in a video game, and the rest of the animal stops belonging to it. If something can't be seen, change the dots around it: darker behind it, or a few loose ones at its edge with gaps. The broken line belongs to the sigil only.
+
+`tone` draws markings and leaves the rest empty. `portrait` draws the whole coat, for when someone wants a realistic animal.
+
+**Realism needs a photo.** A simple or stylised animal can be invented: a sign, bones, a silhouette, the plain dotted cat in `cat()`. A realistic one can't. Drawn from memory it has the wrong skull, and everyone sees it. If there is no photo, ask for one or suggest finding one, and offer a stylised version meanwhile. If the drawing will be published, the photo must be theirs or have a licence that allows it. "It's everywhere online" is not a licence. Credit the photographer even if the licence doesn't ask for it.
+
+**Black or pale paper?** Both work, so follow where it's going: the page, the shirt, the rest of the set. With nothing to follow, the coat decides. Pale fur and white teeth show best on black, where the dots are the coat. Dark fur shows best on pale paper. Say which you chose and that the other is possible.
+
+**Every photo has different light, so measure it.** `portrait` does that by itself, and `exposure()` shows what it found. Don't carry settings from one photo to the next.
+
+| What it measures | What it means |
+|---|---|
+| `side` above 0.25 | Lit from one side. Uncorrected, half the animal becomes a shadow |
+| `locks` near 0.05 | Soft or blurred fur, so single locks are strengthened |
+| `locks` above 0.15 | Crisp fur or flash. More detail would turn it to static, so it is held back |
+| `spread` under 0.5 | A flat, hazy photo. It gets more contrast |
+| `burnt` or `lost` above 0.05 | Fur with no detail left. Nothing brings it back, so crop, or ask for another photo |
+
+Measuring can be fooled: a big dark patch on one side looks like side light. Compare the result with the photo and set `sun`, `contrast` or `detail` yourself if it's off.
+
+1. **Move in.** Heads and shoulders fill the sheet. But only as far as the photo is sharp: `locks` near 0.05 can carry a whole body, not a close face. With two whole bodies in frame the dots are too large for the faces, and eyes and ears turn to noise. Let the bodies fade before they reach the frame.
+2. **Place the features by hand**, from an enlarged grid: eyes in `dark`, a black nose in `noses`, every tooth in `white` and again with `fangs`. On black they are solid. On pale paper they stay empty with a few loose dots at the edge, and the eye fills in the rest. If an eye disappears into a dark mask, add a thin lit line of dots along its lid.
+3. **Remove what confuses the shape:** collars, leads, a hand, a tail that looks like a hump behind the head. Fill a collar with the fur beside it. Say what you removed.
+4. **Don't invent fur.** Locks drawn on top of the photo's own only add noise.
 
 ## Silhouette
 

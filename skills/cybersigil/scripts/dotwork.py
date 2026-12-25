@@ -13,7 +13,13 @@ From a photo of a real animal:
     stipple(ink, tone, x, y, scale)                         # then the animal
     fade(ink, [(700, 400), (760, 470), ...])                # dots thin out along the line that takes over
 
-All shapes given to Photo and tone are lists of points in the photo's own pixels.
+For a true likeness of the whole coat instead of only its markings, on black or pale paper:
+
+    tone = cat.portrait("black", dark=[eye, eye2], noses=[nose], white=teeth)     # the light is measured, see exposure()
+    stipple(ink, tone, x, y, scale, size=(0.5, 1.22), air=7); fangs(ink, teeth, x, y, scale)
+    ink.png("cat.png", ink=BONE, paper=BLACK)               # "black" needs pale ink on dark paper, "pale" the other way round
+
+All shapes given to Photo, tone and portrait are lists of points in the photo's own pixels.
 
 Run: python dotwork.py [output folder]  for one invented cat: dots with a light, medium and heavy sigil, and a silhouette.
 """
@@ -174,6 +180,86 @@ class Photo:
         k = 900 / max(a.shape[:2])
         cv2.imwrite(str(out), cv2.resize(np.hstack([a, b.astype(np.uint8)]), None, fx=k, fy=k, interpolation=cv2.INTER_AREA))
 
+    def exposure(self):
+        """What the light in this photo does to the animal. portrait() corrects from these numbers, so a good photo is left alone.
+
+        dark, middle, light, spread   how dark, average and light the fur is, 0 to 1, and the distance between the extremes
+        side      0 to 1: how much of the light and shade is one slope from one side to the other. Above 0.25 it is lit from the side,
+                  and half of the animal would come out as a shadow
+        locks     how strongly single locks of fur stand out already. About 0.05 is soft or blurred, 0.15 crisp, 0.3 harsh
+        burnt, lost   share of the fur with no detail left in it, in white and in black
+        """
+        g = cv2.cvtColor(self.img, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
+        on, u = self.mask > 0, self.unit
+        lo, mid, hi = (float(v) for v in np.percentile(g[on], (3, 50, 97)))
+        L = np.log(g + 0.03)
+        soft = self._inside(L, 12 * u)
+        y, x = np.nonzero(on)
+        step = max(1, len(x) // 20000)
+        x, y, v = x[::step].astype(float), y[::step].astype(float), soft[on][::step]
+        A = np.c_[x - x.mean(), y - y.mean(), np.ones(len(x))]
+        rest = v - A @ np.linalg.lstsq(A, v, rcond=None)[0]
+        return {"dark": lo, "middle": mid, "light": hi, "spread": hi - lo, "side": float(1 - rest.var() / (v.var() + 1e-9)),
+                "locks": float((self._inside(L, 2 * u) - soft)[on].std()), "burnt": float((g[on] > 0.965).mean()), "lost": float((g[on] < 0.035).mean())}
+
+    def portrait(self, paper="black", dark=(), white=(), noses=(), sun=None, contrast=None, lift=0.5, detail=None):
+        """A true likeness in dots, for black paper or pale paper. Returns a tone for stipple(), like tone().
+
+        On black paper the dots are the light fur, so draw the sheet with pale ink. On pale paper they are the dark fur.
+        tone() draws only markings and leaves the rest empty. This draws the whole coat.
+
+        dark      eyes and the inside of the mouth. They stay black on either paper
+        white     teeth and claws. They stay white on either paper. Draw them again afterwards with fangs()
+        noses     a black nose. On black paper it keeps a faint rim, or it would vanish
+        sun       how much of the light and shade to take out, 0 to 1
+        contrast  local contrast to add, 0 to 4
+        detail    how strongly single locks of fur stand out, 0 to 2
+        lift      how far a very dark or very pale animal is pulled towards the middle. 0 keeps it as dark or pale as it was
+
+        Leave sun, contrast and detail at None and they are measured with exposure(). Always look at the result: a big dark marking on one
+        side can pass for side light. If a marking has faded, lower sun. If half the animal is a shadow, raise it.
+        """
+        if paper not in ("black", "pale"):
+            raise ValueError("paper is black or pale")
+        u, M, e = self.unit, self.mask, self.exposure()              # measured, never assumed
+        sun = float(np.interp(e["side"], (0.12, 0.35), (0.2, 0.85))) if sun is None else sun
+        contrast = float(np.interp(e["spread"], (0.3, 0.5, 0.7, 0.8), (3.0, 1.8, 0.6, 0.0))) if contrast is None else contrast
+        detail = float(np.clip(0.13 / (e["locks"] + 0.01), 0.35, 1.4)) if detail is None else detail
+        g = cv2.cvtColor(self.img, cv2.COLOR_BGR2GRAY).astype(np.float32)
+        L = np.log(g / 255 + 0.03)                                   # light multiplies, so it is divided out
+        broad = self._inside(L, float(np.interp(sun, (0.2, 0.85), (170, 75))) * u)
+        g = np.clip((np.exp(L - sun * (broad - float(broad[M > 0].mean()))) - 0.03) * 255, 0, 400)
+        if contrast > 0:
+            flat = np.where(M > 0, g, self._inside(g, 12 * u))       # so the room behind it has no say
+            c = cv2.createCLAHE(1 + contrast, (6, 6)).apply(np.clip(flat, 0, 255).astype(np.uint8)).astype(np.float32)
+            g = g + (c - g) * min(0.6, 0.2 + contrast * 0.15)
+        near = self._inside(g, 2.2 * u)
+        lo, hi = np.percentile(near[M > 0], (2, 98))
+        v = (g - lo) / max(hi - lo, 70)
+        mid = float(np.clip(np.median(v[M > 0]), 0.05, 0.95))
+        goal = float(np.clip(lift * 0.45 + (1 - lift) * e["middle"], 0.2, 0.68))
+        v = np.clip(v, 0, 1) ** float(np.clip(math.log(goal) / math.log(mid), 0.5, 2.0))
+        v = np.clip(v + detail * (0.75 * (v - self._inside(v, 4 * u)) + 0.5 * (v - self._inside(v, 16 * u))), 0, 1)
+        if paper == "black":
+            T = np.interp(v, (0, 0.2, 0.4, 0.6, 0.8, 1), (0, 0.04, 0.15, 0.36, 0.66, 0.97))
+        else:
+            T = np.interp(1 - v, (0, 0.2, 0.4, 0.6, 0.8, 1), (0, 0.03, 0.12, 0.32, 0.62, 0.95))
+            D = cv2.distanceTransform(cv2.copyMakeBorder(M, 1, 1, 1, 1, cv2.BORDER_CONSTANT), cv2.DIST_L2, 5)[1:-1, 1:-1] / u
+            T = np.maximum(T, 0.07 * np.exp(-D / 14))                # a few crumbs where pale fur meets pale paper
+        T = T.astype(np.float32) * cv2.GaussianBlur(M.astype(np.float32), (0, 0), max(0.6, 1.2 * u))
+        size = M.shape
+        for P in noses:
+            z = _shape(size, P)
+            D = cv2.distanceTransform((z > 0.5).astype(np.uint8), cv2.DIST_L2, 5) / u
+            T = T * (1 - z) + z * ((0.14 + 0.36 * np.exp(-D / 6) + 0.3 * T) if paper == "black" else np.maximum(T, 0.8 - 0.35 * v))
+        for P in dark:
+            z = _shape(size, P, 2 * u)
+            T = T * (1 - np.minimum(1, 1.15 * z)) if paper == "black" else np.maximum(T, 0.97 * z)
+        for P in white:
+            z = _shape(size, P, 0.8 * u)
+            T = np.maximum(T, 0.97 * z) if paper == "black" else T * (1 - z)
+        return np.clip(T, 0, 1).astype(np.float32)
+
     def on_sheet(self, ink, x, y, scale):
         """The cut-out placed on a sheet, for clear() and silhouette(). x, y is where the photo's corner goes."""
         return _place(self.mask * 255, ink, x, y, scale)
@@ -237,6 +323,33 @@ def stipple(ink, tone, x=0, y=0, scale=1.0, size=(0.66, 1.42), air=15.0, seed=3)
         rad = size[0] + (size[1] - size[0]) * c ** 1.2
         cv2.circle(taken, (i, j), int(round((rad * 2 + 1.3 + air * (1 - c) ** 3.4) * k / 2)), 255, -1)
         ink.dot((x0 + a) / k, (y0 + b) / k, rad)
+
+
+def fangs(ink, teeth, x=0, y=0, scale=1.0, value=255, seed=6):
+    """Teeth and claws as small shapes, never outlined: points stay sharp, the other corners are eased. Outline each one yourself, dots are too coarse for them.
+
+    On black paper use value=255. On pale paper use value=0: they stay paper, and a few loose dots hint at the edge.
+    """
+    r = random.Random(seed)
+    for q in teeth:
+        q, out = np.asarray(q, float), []
+        for i in range(len(q)):
+            a, b, c = q[i - 1], q[i], q[(i + 1) % len(q)]
+            n, m = (a - b) / (np.hypot(*(a - b)) + 1e-9), (c - b) / (np.hypot(*(c - b)) + 1e-9)
+            f = 0.06 if np.dot(n, m) > 0.45 else 0.3
+            out += [(1 - t) ** 2 * (b + (a - b) * f) + 2 * t * (1 - t) * b + t * t * (b + (c - b) * f) for t in np.linspace(0, 1, 6)]
+        out = [(x + u * scale, y + v * scale) for u, v in out]
+        ink.fill(out, value)
+        if value:
+            continue
+        P = _resample(np.array(out + out[:1]), 0.5)                  # white on pale paper: a few loose dots along it
+        mid, i = P.mean(0), r.uniform(0, 4)
+        while i < len(P):
+            d = P[int(i)] - mid
+            if r.random() < 0.72:
+                q = P[int(i)] + d / (np.hypot(*d) + 1e-9) * r.uniform(-0.2, 0.7)
+                ink.dot(q[0], q[1], r.uniform(0.42, 0.66))
+            i += r.uniform(4.2, 8.5)
 
 
 def fade(ink, points, start=1.4, end=0.6, loose=4.0, seed=4):
