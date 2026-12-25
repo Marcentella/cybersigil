@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.3.0
+
+- When to curve. The method starts from a cross and asks what the thing is: built things are straight and get their curves at the joints, living things bend, and the contrast is the balance.
+- Balance, joints, flow: straight against curved, curves that ease one line into another where they meet, and one S that goes through a crossing.
+- Ornament as jewellery: pendants, garlands, detailed crosses and hanging flowers, chosen for the subject.
+- What flow means: curves go along with the body and never cut square across it.
+- `sway` for S lines, `bar` for straight members, `flare` for a half circle that peels off a line, `ghost` for low-pressure lines and `star` for a drooping star.
+- `built.py`: a table, a window and a city lamp, built from a cross.
+- The guide no longer blames long curves for looking like branches. Forks do that.
+- "Realistic" always asks for a photo first, for black animals too. A bird in heavy ink is offered as an ink illustration.
+- The README says you can ask for any style by its name.
+
 ## 2.2.0
 
 - Realistic animals from a photo, with `portrait`: the whole coat in dots, on black or pale paper.

@@ -12,7 +12,10 @@ The form. `melt` is how far crossing strokes web together: 2 small, 2.7 normal, 
 - `arc(cx, cy, radius, start, end, width, drift=0.12, squash=0.94)` is an imperfect half circle. More than 2π with drift 0.3 gives an open spiral.
 - `curve(points, width, taper=0.75)` is a smooth stroke through control points. A lower `taper` keeps it thick for longer.
 - `add(points, widths)` is any stroke, with a width for each point.
+- `bar(a, b, width=12, over=22)` is a straight member of something built. It runs past both corners.
+- `flare(p, angle, radius, side=1, sweep=2.9, width=10, grow=0.5, hook=0)` is a half circle that peels off a line at `p`, leaving in the line's own direction, and opens. For an arm that ends in the air, such as a lamp's. Inside a structure, ease the joints with `curve` instead, as `joints()` in `scripts/built.py` does.
 
+- `sway(a, b, first=1.9, second=-1.2, width=9, turn=0.4)` is an S from `a` to `b`: it bends one way, changes its mind and bends the other. `first` and `second` are how far each half turns: 1 is a lazy sweep, 2 a half circle, 3 a hook. Opposite signs, unequal sizes. `turn` is where it changes. Let it travel along the subject, not across it.
 - `bow(a, b, bend, width)` is part of a circle between two exact points, for outlines that must meet. `bend` 0.1 is gentle and 0.5 is a half circle. The sign picks the side. `wobble=0.012` is how unsteady it is, and `ends=0` gives it needle points instead of blunt ends.
 - `blade(a, b, belly, width=5, lean=0)` is a thorn-shaped leaf made of two bows that don't match, for feathers, petals, horns and claws. `belly` 0.12 is a feather and 0.3 is a leaf.
 
@@ -38,6 +41,8 @@ The form. `melt` is how far crossing strokes web together: 2 small, 2.7 normal, 
 - `svg(path=None, ink=BONE, paper=None, detail=0.18)` writes one flat vector shape and returns the markup. Transparent unless `paper` is set. Raise `detail` to 0.35 for smaller files.
 - `png(path, ink=BONE, paper=BLACK, size=None)` writes a picture. `paper=None` is transparent.
 - `stroke(points, widths)`, `whip(x, y, angle, length, width, curl)`, `dot(x, y, radius)` and `fill(points, value)` add marks by hand after `ink()`. `value=0` erases.
+- `ghost(a, b, away=16, past=60)` is a low-pressure line beside the one from a to b: thin, broken, running past the corners. The sign of `away` picks the side.
+- `star(x, y, drop=120, size=16)` is a drooping star on a dotted thread. One or two in a drawing.
 - `shatter(a, b, shift=(26, 10), turn=0.12, gap=14)` snaps the ink along the line a to b and moves the half on the right of that direction. Swap a and b to move the other half.
 - `dust(box, angle=DOWN, amount=1.0, spread=34)` crumbles the ink inside (x0, y0, x1, y1), whole at the near edge and gone at the far one.
 

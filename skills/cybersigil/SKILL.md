@@ -4,7 +4,7 @@ description: Draw cybersigilism, the thin, thorned, broken-line ornament seen in
 license: MIT
 compatibility: Requires Python 3.9+ with numpy, opencv-python-headless and contourpy.
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # Cybersigil
@@ -44,10 +44,23 @@ Don't hold the drawing up over anything else. Pick sensibly and say what you pic
 
 ## The method
 
-Without a method, this style comes out as tree branches: curves that fork into smaller curves. Cybersigilism isn't grown, it's constructed. Straight needles and imperfect half circles cross each other, small hooks collect on them, and the whole thing is then drawn with a pen that keeps lifting. Work in that order, because each step hides the one before it.
+Without a method, this style comes out as tree branches: curves that fork into smaller curves. Cybersigilism isn't grown, it's constructed. Straight needles, imperfect half circles and long S lines cross each other, small hooks collect on them, and the whole thing is then drawn with a pen that keeps lifting. Work in that order, because each step hides the one before it.
 
-1. **Skeleton.** A few long, almost straight axes and imperfect half circles. They cross, they don't branch.
-2. **Small shapes.** Hooks, diamonds, crossbars and hanging needles sit on the skeleton, uneven in size and spacing.
+1. **Skeleton.** Start with a cross: two lines. Then ask what the thing is, because that decides where the curves are.
+   - **Built** (a table, a window, a lamp post, a machine): straight, with `bar`. Draw its structure, not its surface. The body curves only where the real one does, such as an arch or a bracket. Then look at its **joints**, because that is where the curves live (see below). "More industrial" or "more modern" means straighter, not more parts.
+   - **Alive** (a cat, a snake, a person, a plant): curved. Bodies are never straight, cats least of all. Use long S lines (`sway`), and let them go **along with the body**: start wide at one end, lean in, run beside it, slip across at a shallow angle, peel away at the other end. A curve that cuts square across the subject stops the eye.
+   - **Both together:** the built thing stays straight and the living one bends around it. That contrast is the balance.
+
+   Whatever it is, three words decide if it works:
+   - **Joints.** Before adding any curve, find the places where two lines meet: a post into a top, a leg into a rail, a crossing. A curve there eases one line into the other, leaving along the first and arriving along the second. A curve that starts in the middle of nowhere connects nothing and looks scattered.
+   - **Flow.** One long S leads. It goes *through* a crossing and comes out on the other side. Smaller curls grow off the big curves, turning the other way, and not off the structure.
+   - **Balance** between straight and curved. The plainest example is a level needle with one long S winding around it like a snake: the needle holds, the snake moves. Every drawing needs both. If the subject is straight, the sigil around it brings the curves, and the other way round.
+
+   Let it reach outward too: an uneven cross at each end, a rail that runs past its post. The sides answer each other and never match.
+
+   All straight looks like a blueprint, all curved looks like ironwork or vines. Lines cross, they don't branch.
+2. **Small shapes.** Hooks, diamonds, crossbars and hanging needles sit on the skeleton, uneven in size and spacing. Hanging stars are a prop: one or two, not a curtain.
+   **Then decorate it like jewellery.** Pendants on beaded chains, a garland between two points, detailed crosses with waisted arms and trefoil ends, scrolls at the joints, flowers that hang like ornaments. Keep these finer and crisper than the main line, hang them from the structure or the S, and vary the kind, size and height. Choose them for the subject: the flowers, stones and symbols come from what the person asked for, never the same set every time. When a real flower is named, keep what makes it that one, such as an angel's trumpet's long tube and curled-back tips.
 3. **Linework.** Only the outline is drawn, in broken strokes: uneven pressure, gaps, dots that carry on after the line stops, flecks inside thick parts, and construction lines fading past the ends.
 
 `scripts/cybersigil.py` does step 3 for you and gives you the pieces for 1 and 2. Your job is the composition.
@@ -106,9 +119,13 @@ Always open the PNG and look at it, at the size it will be used. The numbers can
 
 | What you see | What to change |
 |---|---|
-| Tree branches or vines | Long `curve` strokes, or curves leaving curves. Swap them for straight `line` calls and `arc` half circles that cross |
+| Tree branches or vines | Long `curve` strokes, or curves leaving curves. A line that forks is the problem, not a line that curves. Swap the forks for `line`, `arc` and `sway` strokes that cross |
 | A furry caterpillar | Hooks too even or too dense. Raise `every`, widen the `size` range |
 | Barbed wire | Only an axis with hooks. Add half circles and a crossbar |
+| Stiff, like a blueprint | Only straight lines and crossings. On something built, ease a few joints with a curve, and send one S through a crossing. On something alive, turn one or two lines into an S with `sway`, with unequal halves, and never across a face |
+| An illustration of furniture | You are explaining the object. Go back to the cross and its few straight members, and decorate those: a low-pressure line beside them, a crossbar, one drooping star |
+| A coat rack, or curves scattered about | They sit on tips or in the middle of a member. Move them into the joints, let one S lead, and grow the small ones off the large |
+| Curves that look stuck on | They cut across the subject. Turn them until they travel the same way it does |
 | A clean vector icon | Raise `gaps`, or the drawing is too small for the pen: compose larger and scale down |
 | Grey mush when small | Under about 48 pixels, use `solid()` instead of `ink()`. From 48 to 100, fewer shapes, `melt=2`, `gaps=0.5`, `weight` 1.2 or more |
 | A blob where strokes meet | Too many strokes through one point. Move them apart or lower `melt` |
@@ -132,14 +149,14 @@ Always open the PNG and look at it, at the size it will be used. The numbers can
 - **Sign, bones and dressed** are built in the order of the method: half circles through the joints first, bones on top, then one pen over all of it. `scripts/skeleton.py` has a calm skull, spine, ribs, limbs and paws. Never sketch the outline of the animal afterwards.
 - **Dots and silhouette** are the animal's own style, in `scripts/dotwork.py`. For a real pet, take the dots from the photo. That is what gets the face right. Dots are fur, never shadow, and telling them apart takes your eye: check `coat_map` and the guide.
 - **Nothing dotted gets an outline**, not even its teeth or eyes. One outlined part stands out like a selectable object in a game. Hint at the edge with a few loose dots.
-- **A realistic animal needs a photo**, one they took or may use. Invent only simple, stylised animals. `portrait` in `scripts/dotwork.py` draws the whole coat, on black or pale paper, and measures the photo's light first.
+- **"Realistic" always means asking for a photo first**, one they took or may use, for black animals too. Without one, offer the stylised choices, and name them honestly: an animal drawn in ink like `raven()` is an ink illustration, never "realistic" or "true to life". `portrait` in `scripts/dotwork.py` draws the whole coat, on black or pale paper, and measures the photo's light first.
 - **They meet in two or three places**, along a line the body already has: a tail that thins out into a needle, a line that lifts off the spine, a paw resting on a ledge.
 - **More sigil means more construction, never a different pen.** Add needles through arcs, half circles, crosses and drops. Solid black branches and rows of matching strokes look pasted in from another drawing.
 - **Gentle beats frightening.** Big round hollow sockets, a tiny muzzle, two small fangs, no lower jaw. If it could be a black metal logo, it has gone too far: use fewer broken lines and drips, longer curves and more empty paper.
 
 ## Plants, objects and other real things
 
-`scripts/levels.py` draws a cross and a lily from sign to literal, and a crow at every level. Read the nearest before starting something new.
+`scripts/levels.py` draws a cross and a lily from sign to literal, and a crow at every level. `scripts/built.py` builds a table, a window and a city lamp from a cross. Read the nearest before starting something new.
 
 **Every level grows from the same few lines, so find those first.** A cross is two lines, and the rest is a hand looking for the cross around them. Ask what holds the thing up and which way it leans, not what its surface looks like.
 
@@ -180,7 +197,7 @@ A reference changes the subject and the settings, never the sigil's method. If t
 
 ## Stay faithful
 
-This skill does one thing. Whatever the subject, level or reference, the result is flat ink on flat paper, with a sigil built from needles and imperfect half circles, drawn with a line that breaks. An animal inside it may be dots or one solid shape, but the sigil around it never changes. Before delivering, check that all three are visible. If one is missing, it isn't finished.
+This skill does one thing. Whatever the subject, level or reference, the result is flat ink on flat paper, with a sigil built from needles, imperfect half circles and S lines, drawn with a line that breaks. An animal inside it may be dots or one solid shape, but the sigil around it never changes. Before delivering, check that all three are visible. If one is missing, it isn't finished.
 
 If someone wants something this style isn't, such as a clean logo, a cartoon, a photorealistic portrait, colour shading or chrome 3D, say so in a sentence and offer the closest cybersigil version. If they'd still rather have the other thing, make it without this skill and don't call it cybersigilism.
 

@@ -115,6 +115,28 @@ class Ink:
                 i = j + max(2, int(n * (1 - whole) * r.uniform(0.15, 0.6)))
 
     # ---- effects on finished ink
+    def ghost(self, a, b, away=16, past=60):
+        """A low-pressure line beside the one from a to b, on finished ink: thin, broken, and running past the corners like a ruler that slipped."""
+        r, a, b = self.r, np.array(a, float), np.array(b, float)
+        u = (b - a) / np.hypot(*(b - a))
+        n = np.array([-u[1], u[0]])
+        p, q = a + n * away - u * past * r.uniform(0.5, 1.2), b + n * (away + r.uniform(-7, 7)) + u * past * r.uniform(0.5, 1.2)
+        L, t = float(np.hypot(*(q - p))), 0.0
+        while t < L:
+            m = min(L, t + r.uniform(0.16, 0.42) * L)
+            P = [tuple(p + (q - p) * x / L + n * 0.9 * math.sin(x / 37 + away)) for x in np.linspace(t, m, 24)]
+            self.stroke(P, np.sin(np.linspace(0.1, PI - 0.1, 24)) ** 0.5 * r.uniform(0.8, 1.35))
+            t = m + r.uniform(10, 46)
+
+    def star(self, x, y, drop=120, size=16):
+        """A drooping star on a dotted thread, on finished ink. A prop, not a curtain: one or two in a drawing."""
+        r, v = self.r, y
+        while v < y + drop - size * 1.7:
+            self.dot(x + r.uniform(-0.4, 0.4), v, r.uniform(0.8, 1.15))
+            v += r.uniform(5.5, 8)
+        arms = ((1.5, -PI / 2), (0.17, -PI / 4), (0.72, 0), (0.17, PI / 4), (2.7, PI / 2), (0.17, 3 * PI / 4), (0.72, PI), (0.17, -3 * PI / 4))
+        self.fill([(x + math.cos(a) * size * k, y + drop + math.sin(a) * size * k) for k, a in arms])
+
     def dust(self, box, angle=DOWN, amount=1.0, spread=34):
         """Let the ink inside box (x0, y0, x1, y1) crumble and drift along `angle`.
 
@@ -346,6 +368,57 @@ class Sigil:
         self.add(P, W)
         if ends < 0.2:
             self._tip(P, 12 + L * 0.06)
+        return P
+
+    def sway(self, a, b, first=1.9, second=-1.2, width=9, turn=0.4, curl=0.6):
+        """An S: one stroke from a to b that bends one way, changes its mind and bends the other way. It never forks.
+
+        `first` and `second` are how far each half turns, in radians. Opposite signs make an S, and unequal sizes make it look drawn:
+        about 1 is a lazy sweep, 2 a half circle, 3 or more a hook. `turn` is where along the stroke it changes, 0 to 1.
+        `curl` winds the start and end tighter than the middle, as a wrist does. Returns its points, for dress() and drops().
+        """
+        a, b, n = np.array(a, float), np.array(b, float), 160
+        t = np.linspace(0, 1, n)
+        k = np.where(t < turn, first / turn * (1 + curl * (1 - 2 * t / turn)), second / (1 - turn) * (1 + curl * (2 * (t - turn) / (1 - turn) - 1)))
+        soft = max(3, int(n * 0.14)) | 1                             # the change of mind is gradual
+        k = np.convolve(np.pad(k, soft // 2, "edge"), np.ones(soft) / soft, "valid")
+        h = np.cumsum(k) / n + 0.05 * np.sin(t * 8 + self.r.uniform(0, 6))
+        P = np.vstack([[0, 0], np.cumsum(np.c_[np.cos(h), np.sin(h)][1:], 0)])
+        u, v = P[-1], b - a
+        if np.hypot(*u) < n * 0.08:
+            raise ValueError("this S curls back onto its own start: use smaller turns")
+        z = complex(*v) / complex(*u)                                # turn and scale it so it ends exactly on b
+        P = a + np.c_[P[:, 0] * z.real - P[:, 1] * z.imag, P[:, 0] * z.imag + P[:, 1] * z.real]
+        P, ph = _resample(P, 6), self.r.uniform(0, 6)
+        t = np.linspace(0, 1, len(P))
+        self.add(P, width * np.sin(PI * t ** 0.85).clip(0) ** 0.7 * (1 + 0.22 * np.sin(t * 12 + ph)) + 0.2)
+        P = [tuple(q) for q in P]
+        self._tip(P, 26)
+        return P
+
+    def bar(self, a, b, width=12, over=22, ends=0.0):
+        """A straight member of something built, from a to b. It runs `over` past both corners and is only just not ruler-straight."""
+        a, b = np.array(a, float), np.array(b, float)
+        u = (b - a) / np.hypot(*(b - a))
+        return self.bow(tuple(a - u * over), tuple(b + u * over), self.r.uniform(-0.004, 0.004), width, wobble=0.0012, ends=ends)
+
+    def flare(self, p, angle, radius, side=1, sweep=2.9, width=10, grow=0.5, hook=0):
+        """A half circle that peels off a line at p: it leaves in the line's own direction, then turns to one side and opens.
+
+        This is where something straight gets its flow. Start it mid-way or at a joint, so the line
+        carries on past it. On the very tip it reads as part of the structure. Use a few, all of different sizes.
+        """
+        n = 70
+        t = np.linspace(0, 1, n)
+        h = angle + side * sweep * t ** 0.92 + 0.03 * np.sin(t * 9 + self.r.uniform(0, 6))
+        step = radius * sweep * (1 + grow * (t - 0.5)) / n
+        P = np.array(p, float) + np.c_[np.cumsum(np.cos(h) * step), np.cumsum(np.sin(h) * step)]
+        self.add(P, width * (1 - t ** 1.6) ** 0.8 * np.clip(0.45 + t * 4, 0, 1) + 0.3)
+        P = [tuple(q) for q in P]
+        self._tip(P, 22)
+        if hook:
+            i = int(n * 0.6)
+            self.hook(*P[i], h[i] - side * 1.2, hook, 5.5, -side)
         return P
 
     def blade(self, a, b, belly, width=5, lean=0.0):

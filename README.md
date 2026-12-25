@@ -32,7 +32,15 @@ Describe it in plain words, or attach a photo or a sketch.
 | ![A moth with thorned wings](images/tile-moth.png) | ![A raven on a thorned perch](images/tile-raven.png) | ![Two lilies caught in a thorned arch](images/tile-lily.png) |
 | **Insects**<br>"a moth for a tattoo" | **Dark ink**<br>"a raven, heavy and black" | **Plants**<br>"a real lily, literally" |
 
+**Every name in bold is a word you can use:** "a crow as a sign", "my cat, dressed", "a fox in dots". If you don't pick one, it asks.
+
 **Using a photo of your pet?** Choose dots. They are taken from the photo, so the face, the markings and the silly expression are the real ones.
+
+## Things that are built
+
+"a table", "a window with a table underneath", "a city lamp post". They start as a cross and stay straight. The curves live where the lines meet.
+
+![A table, a tall window over a table and a two-armed city lamp, in straight broken lines, with curves at the joints](images/built.png)
 
 ## Realistic animals
 
@@ -83,7 +91,7 @@ Ask an AI for a cyber sigil and you usually get vines: curves that fork into sma
 
 ![Half circles, then bones, then the broken line](images/steps.png)
 
-1. **Half circles** and needles that cross each other.
+1. **Half circles**, needles and S lines that cross each other.
 2. **Bones**, or whatever holds the subject up, placed on top so everything melts together.
 3. **One broken line** over all of it, with uneven pressure, gaps and trailing dots.
 
@@ -136,6 +144,7 @@ cd skills/cybersigil
 pip install -r requirements.txt
 python scripts/examples.py out      # emblem, divider, frame, letter, chart
 python scripts/levels.py out        # cross, lily and crow at every level
+python scripts/built.py out         # table, window and city lamp
 python scripts/skeleton.py out      # the cat's bones
 python scripts/dotwork.py out       # dots and silhouette
 python scripts/creature.py out      # moth and raven

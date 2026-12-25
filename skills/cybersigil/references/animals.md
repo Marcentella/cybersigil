@@ -107,7 +107,7 @@ Without a photo, build a tone from a simple outline and a few stripes, as `cat("
 
 `tone` draws markings and leaves the rest empty. `portrait` draws the whole coat, for when someone wants a realistic animal.
 
-**Realism needs a photo.** A simple or stylised animal can be invented: a sign, bones, a silhouette, the plain dotted cat in `cat()`. A realistic one can't. Drawn from memory it has the wrong skull, and everyone sees it. If there is no photo, ask for one or suggest finding one, and offer a stylised version meanwhile. If the drawing will be published, the photo must be theirs or have a licence that allows it. "It's everywhere online" is not a licence. Credit the photographer even if the licence doesn't ask for it.
+**Realism needs a photo.** A simple or stylised animal can be invented: a sign, bones, a silhouette, the plain dotted cat in `cat()`. A realistic one can't. Drawn from memory it has the wrong skull, and everyone sees it. If there is no photo, ask for one or suggest finding one, and offer a stylised version meanwhile. This goes for dark animals too: the heavy ink of `raven()` is one of the stylised choices, called "ink illustration". If the drawing will be published, the photo must be theirs or have a licence that allows it. "It's everywhere online" is not a licence. Credit the photographer even if the licence doesn't ask for it.
 
 **Black or pale paper?** Both work, so follow where it's going: the page, the shirt, the rest of the set. With nothing to follow, the coat decides. Pale fur and white teeth show best on black, where the dots are the coat. Dark fur shows best on pale paper. Say which you chose and that the other is possible.
 
@@ -151,13 +151,14 @@ One clean black shape. It works because it is so different from the thin line ar
 | Amount | What it has |
 |---|---|
 | Light | An axis, a ledge, two or three half circles and the lines that leave the body |
-| Medium | Also a tall cross, a slanted needle, circles that touch, a second big arc and hanging pieces |
+| Medium | Also a tall cross, one or two long S lines, circles that touch, a second big arc and hanging pieces |
 | Heavy | Also a broken halo behind the head, two unequal parts of a very large circle with needles through them, and a heavy ring and cross below |
 
 More is always more *construction*, with the same thin broken line. These break it:
 
 - Thick or solid black curves. They read as branches from another drawing.
 - More and more little hooks. That becomes a rosebush. Add a needle through an arc instead.
+- Only straight lines and half circles. It looks measured. One S that travels with the body, down the back or beside the tail, loosens everything.
 - Repeats. Three strokes with the same curve side by side look stamped, not grown.
 - A complete, tidy ring. Use two unequal pieces.
 - Anything busy next to the face. Keep empty paper there.
@@ -174,10 +175,10 @@ Insects are nearly sigils already: symmetrical, with arcs for wings and needles 
 
 ## Fur drawn in line, and dark animals
 
-Only when someone asks for a true likeness in line instead of dots:
+Only when someone wants the whole animal in line instead of dots. If they said "realistic", ask for a photo and offer dots first:
 
 - `likeness` and `features` in `scripts/face.py` build a living face from points, and `cat_face("literal")` in `levels.py` shows the fur.
 - Fur is never an outline. A closed contour makes an animal look bald. Build the edge from `tufts`, put `fluff` only where the body turns, and draw patches with `marking` so their edges run out into the pale fur.
 - An open eye is a dark seed with needles through it. A sleepy or squinting one is a single thick needle.
 
-For a heavily inked animal, `raven()` in `creature.py` shows `coat`, `plume`, `fan` and `foot`. Say that it leans towards ink illustration.
+For a heavily inked animal, `raven()` in `creature.py` shows `coat`, `plume`, `fan` and `foot`. Offer it as "ink illustration", and keep the sigil and frame light around it, because the bird is already heavy.

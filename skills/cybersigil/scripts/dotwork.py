@@ -441,12 +441,12 @@ def _setting(s, amount, o, tail_from=0.55):
     s.drops([o(x, 986) for x in range(640, 850, 6)], 3, 110, 0.25, 0.9, width=4)
     if k > 0:
         r.seed(32)
-        p = arc(455, 560, 520, 2.62, 4.22, 14, 0.1)
+        p = s.sway(o(120, 900) if k < 2 else o(70, 900), o(70, 40) if k < 2 else o(-110, 10), 1.5, -2.3, 13, 0.58)       # up the left side, then away from the face: an S, not another part of a circle
         s.dress(p, 210, (12, 46), 7)
-        rays(p, 455, 560, ((0.45, 120, 60, 7),))
+        rays(p, 455, 560, ((0.36, 120, 60, 7),))
         q = arc(640, 1010, 300, -0.35, 1.55, 12, 0.25)
         s.dress(q, 150, (10, 36), 6)
-        line(470, 1120, -0.3, 470, 500, 9, 0.15)                      # a slanted needle, so it isn't all level and plumb
+        s.sway(o(815, 880), o(660, 1520), 1.7, -2.1, 10, 0.52)       # an S that goes down with the tail, leans in and peels away
         line(505, 40, DOWN, 190, 150, 10, 0.2)
         s.cross(*o(505, 20), RIGHT, 96, 8)
         arc(505, 20, 58, -0.4, 3.3, 7, 0.15)
