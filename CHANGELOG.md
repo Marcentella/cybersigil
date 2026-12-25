@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.0
+
+- Dots tell fur from shadow better: creases between legs, under the chin and behind arms fade by themselves.
+- `coat_map` shows a photo with the light taken out, and `shade` marks what is only shadow.
+- Markings outlined by eye keep the photo's texture. This is the way to draw grey or black patches on a pale animal.
+- A guide for deciding what is fur and what is shadow.
+- New banner.
+
 ## 2.0.0
 
 - Animals come in five styles. Sign, bones and dressed are drawn in the sigil's line. Dots and silhouette are a second art style, with a sigil growing out of it.

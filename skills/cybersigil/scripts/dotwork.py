@@ -84,17 +84,54 @@ class Photo:
         a, b = (cv2.GaussianBlur(cv2.resize(q, None, fx=f, fy=f, interpolation=cv2.INTER_AREA), (0, 0), max(radius * f, 0.3)) for q in (x * w, w))
         return cv2.resize(a / (b + 1e-3), (x.shape[1], x.shape[0]))
 
-    def tone(self, dark=(), pale=(), patches=(), folds=(), warm=0.4, coat=0.0, fur=1.25, hairs=2.3, gaps=0.2, edge=1.0, seed=2):
+    def coat_map(self, out="coat.png"):
+        """Fur or shadow? Saves three pictures side by side: the cut-out, the same with the light taken out, and what looks like shade in red.
+
+        In the middle one, colour that is still there is coat. Red areas are deep, narrow and colourless: creases between legs, under the
+        chin or behind an arm. tone() already fades those. If red covers a real marking, bring it back with `patches`.
+        If a shadow is still visible in the middle picture, name it in `shade`.
+        """
+        lab = cv2.cvtColor(cv2.bilateralFilter(self.img, 9, 34, 9), cv2.COLOR_BGR2LAB).astype(np.float32)
+        L = np.log(lab[..., 0] / 255 + 0.03)
+        flat = L - 0.85 * (self._inside(L, 60 * self.unit) - self._inside(L, 420 * self.unit))
+        even = lab.copy()
+        even[..., 0] = np.clip((np.exp(flat) - 0.03) * 255 * 1.15, 0, 255)
+        for c in (1, 2):
+            even[..., c] = np.clip(128 + (lab[..., c] - 128) * 1.8, 0, 255)
+        even = cv2.cvtColor(even.astype(np.uint8), cv2.COLOR_LAB2BGR)
+        red = self.img.astype(np.float32) * 0.45 + 130
+        k = self._crease(L)[..., None]
+        red = red * (1 - k) + np.array([40, 30, 220], np.float32) * k
+        P = np.hstack([np.where(self.mask[..., None] > 0, a, 90).astype(np.uint8) for a in (self.img, even, red)])
+        s = 900 / self.img.shape[0]
+        cv2.imwrite(str(out), cv2.resize(P, None, fx=s, fy=s, interpolation=cv2.INTER_AREA))
+
+    def _crease(self, L):
+        """0 to 1: where the photo is much darker than what lies on both sides of it. A stripe is a little darker, a crease is several times darker."""
+        u = self.unit
+        near = self._inside(L, 4 * u)
+        f = min(1.0, 260 / max(L.shape))
+        low = cv2.resize(near, None, fx=f, fy=f, interpolation=cv2.INTER_AREA)
+        m = cv2.resize(self.mask, (low.shape[1], low.shape[0]), interpolation=cv2.INTER_NEAREST)
+        n = max(3, int(150 * u * f)) | 1
+        low = np.where(m > 0, low, low[m > 0].min())                  # the background never counts as a bright side
+        closed = cv2.morphologyEx(low, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n)))
+        deep = cv2.resize(_step(closed - low, 0.48, 1.0).astype(np.float32), (L.shape[1], L.shape[0]))
+        return cv2.GaussianBlur(deep, (0, 0), 6 * u) * self.mask
+
+    def tone(self, dark=(), pale=(), patches=(), folds=(), shade=(), warm=0.4, coat=0.0, fur=1.25, hairs=2.3, gaps=0.0, edge=1.0, seed=2):
         """How many dots go where, 0 to 1. Dots are the coat and the features. They are never the light in the room.
 
         dark     eyes, nostrils, the open mouth: the only parts that come close to black
         pale     parts that must stay paper, such as a white muzzle or a tongue
-        patches  (polygon, strength 0 to 1) for markings the photo shows weakly
+        patches  (polygon, strength 0 to 1) for real markings, outlined by eye. The only reliable way to draw grey or black patches
+                 on a pale animal, because grey fur and grey shadow look the same to a computer
         folds    paths where fur parts, such as under the jaw or between toes
         warm     how much orange, brown or cream counts as coat. 0 for grey, black or white animals
-        coat     how much plain darkness counts as coat. 0.4 for tabbies and dark animals, 0 for pale ones
+        coat     how much plain darkness counts as coat. 0.4 when most of the animal is dark. 0 for a pale one, patches included
         fur, hairs   stripes and tufts, and single hairs
-        gaps     deep shade, such as between two legs. Keep it low
+        shade    areas that are only shadow, such as under the chin or between two legs. They become a hint. See coat_map()
+        gaps     deep shade, on purpose. Leave it at 0 unless two parts of the body can't be told apart
         edge     crumbs along the edge that let the eye close the shape. 0 for none. It is never an outline
         """
         u, size, M = self.unit, self.mask.shape, self.mask
@@ -104,11 +141,15 @@ class Photo:
         T = warm * _step(self._inside(hue, 7 * u) - self._inside(hue, 260 * u), -1.5, 9)
         T += coat * _step(far - near, 0.0, 0.9)
         T += fur * np.clip(mid - near - 0.05, 0, 0.5) + hairs * np.clip(self._inside(L, 16 * u) - self._inside(L, 3.5 * u) - 0.02, 0, 0.3)
+        T *= 1 - 0.85 * self._crease(L)
+        for P in shade:
+            T *= 1 - 0.8 * _shape(size, P, 12 * u)
         T += gaps * _step(far - L, 0.75, 1.7)
         for P in pale:
             T *= 1 - 0.7 * _shape(size, P, 9 * u)
-        for P, v in patches:
-            T = np.maximum(T, v * _shape(size, P, 13 * u))
+        grain = np.clip(0.75 + 0.9 * (self._inside(L, 90 * u) - self._inside(L, 5 * u)), 0.35, 1.25)
+        for P, v in patches:                                         # the photo's own texture, only inside the patch
+            T = np.maximum(T, v * grain * _shape(size, P, 9 * u))
         r = np.random.default_rng(seed)
         for P in folds:                                              # short pulls of fur instead of a line
             z, Q = np.zeros(size, np.uint8), np.array(smooth(P))

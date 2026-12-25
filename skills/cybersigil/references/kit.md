@@ -110,7 +110,8 @@ For animals at bones and dressed. All of these draw on a `Sigil`, before `ink()`
 For animals in dots or as a silhouette. Shapes are lists of points, in the photo's pixels for `Photo` and in drawing units for the rest.
 
 - `Photo(path, outline, keep=(), drop=())` cuts an animal out of its photo. `outline` is a rough polygon.
-  - `.tone(dark, pale, patches, folds, warm=0.4, coat=0, fur=1.25, hairs=2.3, gaps=0.2, edge=1)` returns how many dots go where. The script explains each one.
+  - `.coat_map("coat.png")` shows the cut-out, the same with the light taken out, and likely shadows in red.
+  - `.tone(dark, pale, patches, folds, shade, warm=0.4, coat=0, fur=1.25, hairs=2.3, gaps=0, edge=1)` returns how many dots go where. The script explains each one.
   - `.preview(tone, "tone.png")` shows the tone beside the cut-out.
   - `.on_sheet(ink, x, y, scale)` is the cut-out as a mask on the sheet, for `clear` and `silhouette`.
 - `outline_mask(ink, *outlines)` makes the same kind of mask from drawn outlines.

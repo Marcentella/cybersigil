@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/banner.png" alt="A raven, a small cat skeleton, a moth and a black cat, drawn as cybersigils">
+  <img src="images/banner.png" alt="A long line crossed by needles and half circles, with three lilies in bloom">
 </p>
 
 <p align="center">
@@ -141,4 +141,4 @@ Every call is listed in [kit.md](skills/cybersigil/references/kit.md).
 
 ## License
 
-[MIT](LICENSE). Every drawing on this page was made with the kit in this repo.
+[MIT](LICENSE). Every drawing on this page was made with this skill.

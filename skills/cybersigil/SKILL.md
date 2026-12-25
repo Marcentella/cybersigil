@@ -4,7 +4,7 @@ description: Draw cybersigilism, the thin, thorned, broken-line ornament seen in
 license: MIT
 compatibility: Requires Python 3.9+ with numpy, opencv-python-headless and contourpy.
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Cybersigil
@@ -117,6 +117,7 @@ Always open the PNG and look at it, at the size it will be used. The numbers can
 | Stiff, like a diagram | Straight, even or matching strokes. Bend them, double them, and vary every length |
 | An anatomy sketch, or bones floating on the page | No construction. Run half circles and long curves through the joints before drawing the bones |
 | The face doesn't match the photo | It was improvised. For a real pet, use dots from the photo |
+| Shadows drawn as fur | See "Fur or shadow?" in references/animals.md |
 | A cartoon | A closed, rounded outline with solid features. Take the outline away |
 | It looks like a person's chest or hand | Wide, flat ribs, or bones fanning out from one point. Use `ribs` and `paw` from `scripts/skeleton.py` |
 | Black branches or thorns from another drawing | Solid, smooth strokes in the sigil. Everything around the subject is the kit's broken line |
@@ -129,7 +130,7 @@ Always open the PNG and look at it, at the size it will be used. The numbers can
 
 - **An animal and a sigil are two different kinds of drawing.** A cross is already lines and a moth nearly is, so one set of rules covers them. A cat is soft weight and a pose. Force it into needles and it turns into noise or a monster. So either draw its *skeleton* in the sigil's line, or draw the animal in *its own style* and let a sigil grow out of it.
 - **Sign, bones and dressed** are built in the order of the method: half circles through the joints first, bones on top, then one pen over all of it. `scripts/skeleton.py` has a calm skull, spine, ribs, limbs and paws. Never sketch the outline of the animal afterwards.
-- **Dots and silhouette** are the animal's own style, in `scripts/dotwork.py`. For a real pet, take the dots from the photo. That is what gets the face right.
+- **Dots and silhouette** are the animal's own style, in `scripts/dotwork.py`. For a real pet, take the dots from the photo. That is what gets the face right. Dots are fur, never shadow, and telling them apart takes your eye: check `coat_map` and the guide.
 - **They meet in two or three places**, along a line the body already has: a tail that thins out into a needle, a line that lifts off the spine, a paw resting on a ledge.
 - **More sigil means more construction, never a different pen.** Add needles through arcs, half circles, crosses and drops. Solid black branches and rows of matching strokes look pasted in from another drawing.
 - **Gentle beats frightening.** Big round hollow sockets, a tiny muzzle, two small fangs, no lower jaw. If it could be a black metal logo, it has gone too far: use fewer broken lines and drips, longer curves and more empty paper.

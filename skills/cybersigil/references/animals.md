@@ -58,22 +58,43 @@ From a photo:
 ```python
 from dotwork import *
 cat = Photo("cat.jpg", outline)                        # a rough polygon around it, in the photo's pixels
-tone = cat.tone(dark=[eye, eye2, nostril, mouth], pale=[muzzle, tongue], patches=[(brow, 0.6)], folds=[jaw])
+cat.coat_map("coat.png")                               # look: what is fur and what is only shadow?
+tone = cat.tone(dark=[eye, eye2, nostril, mouth], pale=[muzzle, tongue], patches=[(cap, 0.7)], shade=[behind_leg], folds=[jaw])
 cat.preview(tone, "tone.png")
 ```
 
 1. Look at the photo and note the outline, eyes, nostrils, mouth, tongue, white areas and real markings. Zoom in for the eyes and mouth: ten good points there matter more than fifty around the body.
-2. Look at `tone.png`. The right half shows the cut-out. If an ear is missing, add it with `keep`. If a hand is included, use `drop`.
+2. Look at `coat.png` and decide what is fur and what is shadow (see below). If an ear is missing from the cut-out, add it with `keep`. If a hand is included, use `drop`.
 3. Draw the sigil first, then `clear` the space, `stipple` the animal and `fade` the places where they join.
+
+**Fur or shadow?** This is the hardest part, and brightness alone can't answer it. Ask of every dark area: *would it still be there if the animal moved to a window?*
+
+| It is fur | It is shadow |
+|---|---|
+| Its edge is hairy, and strands of one colour cross into the other | Its edge is smooth, or it follows a fold exactly |
+| It sits where markings sit: cap, ears, back, tail, legs as bands | It sits where two parts meet: under the chin, between the legs, behind an arm, along the ground |
+| It often has a partner on the other side of the face or body | It is only on the side away from the light |
+| Its colour changes, to orange, brown or cream | It is the same colour, only darker |
+
+Then set the tone by the kind of coat:
+
+- **Orange, brown or cream patches:** `warm` finds them by their colour. Leave `coat` at 0.
+- **Grey or black patches on a white animal:** grey fur and grey shadow look the same to a computer, so don't let it guess. Set `warm=0` and `coat=0`, and outline each patch yourself in `patches`. The photo's texture fills them in.
+- **Mostly dark, or tabby:** `coat=0.4` or more, and name the shadows in `shade`.
+- **White all over:** everything at 0 except `fur` and `hairs`. Eyes, nose, a few tufts and a few crumbs are enough.
+
+When you can't tell, leave it out. A missing shadow is never missed, and an extra one looks like dirt.
+
 4. Look at the result at full size and ask:
 
 | What you see | What to change |
 |---|---|
 | A line around the whole animal | Lower `edge`. The edge should be a few crumbs, with gaps |
-| Room shadows on white fur | Lower `gaps`, and `coat` to 0 for a pale animal |
+| Shadows drawn as if they were fur | Add them to `shade`, and set `coat` to 0 for a pale animal |
+| A real marking has gone | It was taken for a crease. Outline it in `patches` |
 | It is fainter than the frame | Raise `warm`, `fur` or `coat`, and draw the frame with a lower `weight` |
 | The face is lost in blotches | Add the muzzle to `pale`, and give the eyes exact outlines in `dark` |
-| Grey, black or tabby fur comes out empty | `warm=0`, `coat=0.4` or more |
+| Mostly dark fur comes out empty | `warm=0`, `coat=0.4` or more |
 
 Only the eyes, nostrils and inside of the mouth come close to black. Fill the eyes in completely: a shine makes them realistic and unsettling. Whiskers are single rows of dots, from `whisker`.
 
